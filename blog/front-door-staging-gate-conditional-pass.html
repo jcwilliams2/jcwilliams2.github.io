@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Front Door, a Staging Gate, and a Conditional Pass — Jerlisa Williams</title>
+  <meta name="description" content="Fourth capstone journal entry: a public landing page, a staging pipeline, admin tools, and a conditional pass on the capstone defense." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="../index.html" class="wordmark">J. Williams</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="./">Blog</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="wrap">
+        <p class="blog-crumb"><a href="./">← All entries</a></p>
+
+        <div class="post-hero">
+          <h1>A Front Door, a Staging Gate, and a Conditional Pass</h1>
+          <p class="post-meta">Jerlisa Williams &nbsp;·&nbsp; December 20, 2026 &nbsp;·&nbsp; Capstone Journal, Entry 4</p>
+        </div>
+
+        <div class="post-body">
+
+          <h2>The goal</h2>
+          <p>
+            In <a href="dressed-up-and-deployed.html">my last entry</a>,
+            Salamander was live, with ten of twelve milestones done and the
+            visible ones still ahead. The goal this month was to finish the
+            build and then defend it. <em>Could an app that started as a
+            one-person project hold up in front of a committee?</em> Partly —
+            all twelve milestones are built, and the committee gave me a
+            conditional pass: a full pass once I complete twelve revisions
+            by January 3.
+          </p>
+
+          <h2>What I built</h2>
+          <p>
+            <strong>A front door (Milestone 11).</strong> Until now,
+            Salamander started with a sign-in screen. A logged-out visitor
+            now lands on a page of daily-rotating picks from the catalog and
+            the current New York Times bestseller lists, and can open any
+            book page read-only before deciding to make an account. Login
+            and signup were redesigned with inline validation and plain-language
+            errors, and you can sign in with a username or an email. Password
+            recovery wasn't in my plan — I added it once I realized a front
+            door needs a way back in. I also drew a logo, a salamander coiled
+            into a capital S inside a typewriter-key seal, beside a wordmark
+            that types itself out once and then blinks its cursor. The
+            contrast script re-checked all nine themes against it. You can see
+            the result at
+            <a href="https://salamander-capstone-project.vercel.app/">salamander-capstone-project.vercel.app</a>.
+          </p>
+
+          <p>
+            <strong>A staging gate (Milestone 12).</strong> Deployment taught
+            me that an app can fail in ways my laptop never shows, so this
+            milestone was about catching those failures before a reader does.
+            A staging site now sits in front of production, and GitHub Actions
+            runs the tests before Railway is allowed to deploy. I proved the
+            gate worked by pushing a deliberately failing check, watching the
+            deploy get blocked, then reverting and watching it go through.
+            Staging shares the production database — a trade-off I chose to keep the setup small. It's also why nothing reaches <code>main</code> until I've verified it there.
+          </p>
+          <div class="diagram-card">
+            <svg viewBox="0 0 480 340" role="img" aria-labelledby="pipe-title"><title id="pipe-title">Release pipeline: local branch, push to the staging branch where CI runs, staging site, then merge to main for production on Railway and Vercel</title><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" style="fill:var(--text-muted)" /></marker></defs><rect x="60" y="10" width="360" height="66" rx="6" style="fill:var(--surface-2);stroke:var(--border);stroke-width:1" /><text x="240.0" y="40.0" text-anchor="middle" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Change on a local branch</text><text x="240.0" y="59.0" text-anchor="middle" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">tests written first, run locally</text><rect x="60" y="94" width="360" height="66" rx="6" style="fill:var(--surface-2);stroke:var(--brass);stroke-width:1.5" /><text x="240.0" y="124.0" text-anchor="middle" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Push to the staging branch</text><text x="240.0" y="143.0" text-anchor="middle" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">CI runs; a failing check blocks deploy</text><rect x="60" y="178" width="360" height="66" rx="6" style="fill:var(--surface-2);stroke:var(--clay);stroke-width:1" /><text x="240.0" y="208.0" text-anchor="middle" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Staging site</text><text x="240.0" y="227.0" text-anchor="middle" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">verify here before anything else</text><rect x="60" y="262" width="360" height="66" rx="6" style="fill:var(--surface-2);stroke:var(--clay);stroke-width:1.5" /><text x="240.0" y="292.0" text-anchor="middle" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Merge to main</text><text x="240.0" y="311.0" text-anchor="middle" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">production on Railway and Vercel</text><line x1="240" y1="76" x2="240" y2="94" style="stroke:var(--text-muted);stroke-width:1.5" marker-end="url(#a1)" /><line x1="240" y1="160" x2="240" y2="178" style="stroke:var(--text-muted);stroke-width:1.5" marker-end="url(#a1)" /><line x1="240" y1="244" x2="240" y2="262" style="stroke:var(--text-muted);stroke-width:1.5" marker-end="url(#a1)" /></svg>
+            <p class="diagram-caption">Fig. 1 — How a change reaches readers. CI is the gate: if a check fails, the deploy doesn't happen.</p>
+          </div>
+
+          <p>
+            <strong>Admin tools (Milestone 12).</strong> An admin area now
+            handles catalog search and editing, a system overview with
+            counts and daily API usage against each service's limit, and an
+            inbox for questions readers send from Settings. Access is
+            role-based — admin, editor, or viewer — and enforced on the
+            server by verifying the sign-in token, never by trusting
+            anything the browser sends. Editing a book re-embeds it only
+            when its title or description changes, since those are the
+            fields the vector is built from, and every change is written to
+            an audit log that records which fields changed but never the
+            text of a reader's message.
+          </p>
+          <div class="diagram-card">
+            <svg viewBox="0 0 480 350" role="img" aria-labelledby="edit-title"><title id="edit-title">Admin catalog edit: only touched fields are validated; a title or description change re-embeds the book, any other change saves as is; both are written to an audit log of field changes</title><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" style="fill:var(--text-muted)" /></marker></defs><rect x="140" y="10" width="200" height="56" rx="6" style="fill:var(--surface-2);stroke:var(--border);stroke-width:1" /><text x="240.0" y="42.0" text-anchor="middle" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Admin edits a book</text><line x1="240" y1="66" x2="240" y2="92" style="stroke:var(--text-muted);stroke-width:1.5" marker-end="url(#a2)" /><rect x="90" y="92" width="300" height="56" rx="6" style="fill:var(--surface-2);stroke:var(--brass);stroke-width:1.5" /><text x="240.0" y="125.0" text-anchor="middle" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Validate only touched fields</text><line x1="190" y1="148" x2="125" y2="186" style="stroke:var(--text-muted);stroke-width:1.5" marker-end="url(#a2)" /><line x1="290" y1="148" x2="355" y2="186" style="stroke:var(--text-muted);stroke-width:1.5" marker-end="url(#a2)" /><rect x="10" y="186" width="230" height="70" rx="6" style="fill:var(--surface-2);stroke:var(--clay);stroke-width:1.5" /><text x="125.0" y="218.0" text-anchor="middle" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Title or description</text><text x="125.0" y="237.0" text-anchor="middle" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">changed: re-embed vector</text><rect x="250" y="186" width="220" height="70" rx="6" style="fill:var(--surface-2);stroke:var(--border);stroke-width:1" /><text x="360.0" y="218.0" text-anchor="middle" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Anything else</text><text x="360.0" y="237.0" text-anchor="middle" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">changed: save as is</text><line x1="125" y1="256" x2="190" y2="284" style="stroke:var(--text-muted);stroke-width:1.5" marker-end="url(#a2)" /><line x1="360" y1="256" x2="290" y2="284" style="stroke:var(--text-muted);stroke-width:1.5" marker-end="url(#a2)" /><rect x="90" y="284" width="300" height="56" rx="6" style="fill:var(--surface-2);stroke:var(--border);stroke-width:1" /><text x="240.0" y="309.0" text-anchor="middle" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Audit log</text><text x="240.0" y="328.0" text-anchor="middle" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">records which fields changed</text></svg>
+            <p class="diagram-caption">Fig. 2 — Editing a catalog book. Only the fields I touch are validated, and only title or description changes trigger a new embedding.</p>
+          </div>
+
+          <p>
+            Every one of these started as a failing test, and that paid off:
+            the suites caught two one-character typos in the catalog
+            validation logic and a misspelled object key that would have
+            failed silently. One more real bug turned up on its own.
+            Validating every field on edit blocked changes to older books
+            whose data was already imperfect, so the check now covers only
+            what was touched.
+          </p>
+
+          <h2>The defense, and the setback</h2>
+          <p>
+            On December 16 I defended Salamander and demoed the live site
+            instead of a recording. The committee's decision was a conditional
+            pass — not what I was aiming for, and also not a no. The letter
+            lists twelve revisions, and in plain terms they ask for a bigger,
+            more realistic evaluation: more readers, several random seeds,
+            and readers with zero, one, or two rated books so the cold-start
+            case is tested by itself. They also want my baseline thresholds
+            justified, a stronger literature review, clearer architecture and
+            deployment documentation, a corrected error metric, and a thesis
+            whose conclusions claim exactly as much as the evidence supports.
+          </p>
+          <p>
+            The result underneath that last request is worth stating
+            directly. In my first full evaluation, run on 57 simulated
+            readers, a plain popularity baseline outscored all three of my
+            personalized strategies on ranking accuracy (NDCG, normalized
+            discounted cumulative gain). In most strategy pairs, only a
+            handful of readers received different lists, so no significance
+            test could have separated them. I reported that as inconclusive,
+            because it is — and I'd rather hand over an honest "not yet" than
+            a result dressed up to look finished.
+          </p>
+          <div class="diagram-card">
+            <svg viewBox="0 0 480 400" role="img" aria-labelledby="tl-title"><title id="tl-title">Timeline from November 20 to January 3: Entry 3, milestones 11 and 12, defense on December 16, revision letter on December 17, revisions due January 3</title><line x1="30" y1="30" x2="30" y2="360" style="stroke:var(--border);stroke-width:2" /><circle cx="30" cy="30" r="7" style="fill:var(--text-muted);stroke:var(--bg);stroke-width:2" /><text x="56" y="24" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">Nov 20</text><text x="56" y="44" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Entry 3: ten of twelve milestones done</text><circle cx="30" cy="105" r="7" style="fill:var(--clay);stroke:var(--bg);stroke-width:2" /><text x="56" y="99" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">Late Nov to Dec</text><text x="56" y="119" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Milestones 11 and 12 built,</text><text x="56" y="138" style="fill:var(--text);font-family:var(--font-display);font-size:14px">checked on the deployed site</text><circle cx="30" cy="190" r="7" style="fill:var(--brass);stroke:var(--bg);stroke-width:2" /><text x="56" y="184" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">Dec 16</text><text x="56" y="204" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Defense: conditional pass</text><circle cx="30" cy="265" r="7" style="fill:var(--brass);stroke:var(--bg);stroke-width:2" /><text x="56" y="259" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">Dec 17</text><text x="56" y="279" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Letter of twelve required revisions</text><circle cx="30" cy="340" r="7" style="fill:var(--clay);stroke:var(--bg);stroke-width:2" /><text x="56" y="334" style="fill:var(--text-muted);font-family:var(--font-display);font-size:12px">Jan 3, 2027</text><text x="56" y="354" style="fill:var(--text);font-family:var(--font-display);font-size:14px">Revised thesis and deck due,</text><text x="56" y="373" style="fill:var(--text);font-family:var(--font-display);font-size:14px">then a decision on a full pass</text></svg>
+            <p class="diagram-caption">Fig. 3 — From the last entry to the revision deadline.</p>
+          </div>
+
+          <h2>Retrospective</h2>
+          <p>
+            <strong>What went right:</strong> the habits from earlier months
+            held. Tests came first, every addition was checked on the
+            deployed site, and the staging gate means a broken change can no
+            longer reach readers quietly. I also reported a disappointing
+            number as disappointing, which is the habit I most want to keep.
+          </p>
+          <p>
+            <strong>What went wrong:</strong> I treated evaluation as the
+            last step instead of an ongoing one. The app was ready before
+            the evidence was — my first full evaluation run came less than a
+            week before the defense, which left no room to fix what it
+            showed.
+          </p>
+          <p>
+            <strong>How I'll improve:</strong> rerun the evaluation after
+            every change to the recommender, and write down what a result
+            would have to show before I look at it.
+          </p>
+
+          <p>
+            <strong>Time and what I learned:</strong> I finished two
+            milestones in about four weeks while also finalizing a thesis
+            draft and preparing the defense deck and demo, and the defense
+            week squeezed everything else. The practical skills are gating
+            deployments with CI, enforcing access control on the server, and
+            designing a staging environment. The harder lesson was reading
+            an evaluation honestly — in particular, why a significance test
+            can't say much when only a few readers' lists differ. My HCI
+            coursework on usability still shows in the plain-language login
+            errors and the inline form validation.
+          </p>
+          <p>
+            <strong>Working with my advisor:</strong> In our weekly
+            check-ins he reviewed my defense plan and suggested placing the
+            live demo mid-deck rather than at the end. Now I plan to send him the revisions for review before they reach the committee, and I'm confirming the wording of a few items with the committee before I build against them.
+          </p>
+
+          <h2>Looking back at the whole program</h2>
+          <p>
+            <strong>How I build software now.</strong> I used to build until
+            it worked and then check it by hand. Now a feature starts as a
+            failing test, gets verified on the deployed site instead of only
+            my laptop, and reaches readers through a gate — staging, then CI,
+            then production. The crash-looping deployment and this month's
+            pipeline are the same lesson at two sizes.
+          </p>
+          <p>
+            <strong>How I evaluate software now.</strong> Early on, evaluation meant one split: a fixed random seed, then accuracy, Cohen's kappa, and an ROC curve. For the capstone
+            it meant asking whether a difference is real — several tests,
+            several seeds, simulated readers, and a report of "inconclusive"
+            when that was the honest answer. <em>Is a higher number a better
+            system, or just a lucky split?</em> That question now comes
+            before the chart does.
+          </p>
+          <p>
+            <strong>First course to last.</strong> Salamander began in
+            Advanced Software Engineering as a personal library app — React,
+            Supabase, Auth0, Row Level Security, the Open Library API — and
+            gave me my first taste of what a professional deployment process
+            looks like. By the capstone it was the same idea with a different
+            question: a dual-centroid recommender on a shared embedding
+            space, deployed with staging, CI, and role-based admin tools,
+            and evaluated against baselines. The first version asked whether
+            it works; the last asked how I would know.
+          </p>
+
+          <p>
+            <strong>COS550, Advanced Software Engineering.</strong> The basis
+            of Salamander — the original online-library idea — and my first
+            look at how professional software gets deployed. That thread runs
+            straight to the staging gate and CI in this entry.
+          </p>
+          <p>
+            <strong>COS570, Advanced Artificial Intelligence.</strong> This
+            course laid the foundation for the capstone through rapid
+            software builds and papers analyzing the concepts behind how
+            they work. Explaining why a technique works, not just that it
+            does, is the habit I leaned on when defending choices like the
+            shared embedding space.
+          </p>
+          <p>
+            <strong>COS580.</strong> My evaluation basics came from here:
+            stratified splits, fixed seeds, Cohen's kappa, and ROC curves.
+            The capstone showed me where a single split stops being enough,
+            and what to add.
+          </p>
+          <p>
+            <strong>COS590, research and forecasting.</strong> Forecast
+            comparisons were judged with the Diebold-Mariano test, which
+            made "is this difference statistically real?" a standing
+            question. A recurring note in the feedback was to show source
+            code as evidence, and I now publish code alongside results.
+          </p>
+          <p>
+            <strong>HCI coursework.</strong> Usability methods, research
+            design, and a data-visualization application taught me to treat
+            design choices as claims that need evidence. They show up in
+            Salamander as contrast checks, plain-language labels, and inline
+            form validation.
+          </p>
+          <p>
+            Across all of them, the common thread was learning to research
+            and evaluate my own claims — which is the skill the conditional
+            pass asked me to sharpen.
+          </p>
+
+          <p>
+            <strong>What worked, and what I'd change.</strong> The most useful
+            part of the program was the pairing of building and writing: a
+            build isn't finished until I can explain it. Feedback on my work
+            was mixed, and I'd have liked the useful kind — specific enough
+            to act on — everywhere. The material and instruction mostly met
+            my expectations, with gaps. The gap I felt most was evaluation planning — earlier practice designing an evaluation and deciding how much data it needs would have helped more than meeting that problem for the first time in the capstone.
+          </p>
+          <p>
+            <strong>For students starting the CSMS or the capstone:</strong>
+            Time will pass by quickly. If you're struggling, don't hesitate
+            to reach out to your professors and student resources — they're
+            there to help. And start evaluating early.
+          </p>
+
+          <h2>Ready for the next phase?</h2>
+          <p>
+            Yes, with a clear list. First comes the larger evaluation —
+            more readers, multiple seeds, cold-start cases split out — then
+            a thesis rewrite so every claim is only as strong as its
+            evidence, plus architecture documentation. The revisions are due
+            January 3. Most readers will open Salamander on a phone, so
+            phone-friendly layouts are on the list too.
+          </p>
+          <p>
+            Beyond that, I'm aiming at data science first, then software or
+            AI engineering, in any industry — and Salamander is the piece
+            that ties both halves together: a system I built, and a claim I
+            had to defend. <em>Can a recommender be called personalized if a
+            plain popularity list beats it — and what would it take to find
+            out honestly?</em> The revisions are built to answer that, and
+            I'd rather answer it slowly and correctly than quickly — ideally
+            without the caffeine-induced haze.
+          </p>
+
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="year"></span> Jerlisa Williams. Built with GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
